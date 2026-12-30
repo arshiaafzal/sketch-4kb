@@ -1,0 +1,2 @@
+F=S=>{[s]=S;[x,y]=s[0];[a,b]=s[s.length>>1];x+=a;y+=b;x/=2;b-=y/=2;b/=4.6;return`BA~Nfja~\r~//:~
+	~~-~*~~<1&~$~DQSJ~~>3(~."~6,!!`.split`~`.slice(S.length-1).map(q=>[...q].map(c=>(c=c.charCodeAt()-1,[x+b*(c%11-3),y+b*((c/11|0)-4)])))}

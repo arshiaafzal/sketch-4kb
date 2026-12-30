@@ -1,0 +1,1 @@
+F=S=>{[x,y,a,b]=[0,1].flatMap(k=>[Math.min(...S.flat().map(p=>p[k]))]).concat([0,1].map(k=>Math.max(...S.flat().map(p=>p[k]))));x+=a;x/=2;b-=y;b/=9;return`%EG&~8"$.~O[^)`.split`~`.map(q=>[...q].map(c=>(c=c.charCodeAt()-1,[x+b*(c%11-2),y+b*((c/11|0)-1)])))}

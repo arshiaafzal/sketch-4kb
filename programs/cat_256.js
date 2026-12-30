@@ -1,0 +1,1 @@
+F=S=>{E=S.flat();n=E.length;x=y=b=0;E.map(p=>{x+=p[0]/n;y+=p[1]/n});E.map(p=>b+=Math.abs(p[0]-x)/n);b/=1.8;return`~~~$$.~~~2~"~!~~~')6~~:02@~`.split`~`.map(q=>[...q].map(c=>(c=c.charCodeAt()-1,[x+b*(c%11-5),y+b*((c/11|0)-1)])))}

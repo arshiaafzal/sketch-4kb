@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><style>/*FONTS*/
+*{box-sizing:border-box}body{margin:0;background:#fdfdfd}#st{position:relative;width:1080px;height:1080px;overflow:hidden;background:#fdfdfd;color:#111;font:500 26px/1.5 Plex}
+#st>div{position:absolute;inset:0}#st>div>*{position:absolute}canvas{position:absolute;inset:0;z-index:2}b{color:#6414af;font-weight:500}math{font-family:LM;white-space:nowrap}.c{left:0;right:0;text-align:center}.s{color:#6a6a6a}
+#src{left:60px;top:526px;width:960px;font-size:10.4px;line-height:14px;word-break:break-all;white-space:pre-wrap}.big{font-weight:600;color:#6414af;letter-spacing:-.05em;line-height:1}
+#code{left:60px;top:62px;font-size:30px;line-height:50px;white-space:pre}</style>
+<div id="st">
+<div id="A"><span style="left:488px;top:240px;width:104px;text-align:center;font-size:27px" id="fx">F(X)&nbsp;=</span><span style="left:60px;top:14px" class="s">X, your ink</span><div id="src"></div>
+<span style="left:60px;top:989px;font-size:30px">bytes =</span><span class="big" style="left:200px;top:970px;font-size:70px">4,066</span><span class="s" style="right:60px;top:993px;font-size:25px">the whole program</span></div>
+<div id="B"><div id="code"><div id="l1">figures = unpack(<b>data</b>)</div><div id="l2">best    = argmax(fit(g, X) for g in figures)</div><div id="l3">draw(strokes of best that are missing)</div></div>
+<div id="m1" class="c" style="top:236px;font-size:42px"><math displaystyle="true"><mi mathvariant="normal">stroke</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>m</mi><mo>+</mo><mi>c</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn id="K" style="color:#6414af">4</mn></munderover><msub><mi>s</mi><mi>k</mi></msub><mspace width="0.17em"/><mi>sin</mi><mo stretchy="false">(</mo><mi>k</mi><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo></math></div>
+<div id="m2" class="c" style="top:272px;font-size:46px"><math><mi mathvariant="normal">fit</mi><mo stretchy="false">(</mo><mi>g</mi><mo>,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac displaystyle="true"><mrow><mi mathvariant="normal">cov</mi><mo stretchy="false">(</mo><mi>g</mi><mo>,</mo><mi>X</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi mathvariant="normal">var</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn></mrow></mfrac></math></div>
+<div id="cap" class="c s" style="top:1022px;font-size:24px"></div></div>
+<div id="C"><div style="left:60px;top:50px;font-size:34px;line-height:46px">people's drawings it never saw</div><div class="s" style="left:60px;top:100px;font-size:25px">cut at half their ink, <b>the rest is F(X)</b></div><div class="s" style="left:60px;top:1002px;font-size:23px">first four of each kind in the test set, not picked</div></div>
+<div id="D"><div class="c big" style="top:270px;font-size:200px">4,066</div><div class="c" style="top:490px;font-size:36px">bytes of javascript</div><div id="m3" class="c" style="top:620px;font-size:44px"><math><mi>F</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">rest of</mi><mspace width="0.3em"/><munder><mrow><mi mathvariant="normal">arg</mi><mspace width="0.12em"/><mi mathvariant="normal">max</mi></mrow><mrow><mi>g</mi><mo>∈</mo><mi style="color:#6414af" mathvariant="normal">data</mi></mrow></munder><mspace width="0.3em"/><mfrac displaystyle="true"><mrow><mi mathvariant="normal">cov</mi><mo stretchy="false">(</mo><mi>g</mi><mo>,</mo><mi>X</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi mathvariant="normal">var</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn></mrow></mfrac></math></div><div class="c s" style="top:800px;font-size:30px">no neural net</div></div>
+<canvas id="cv" width="1080" height="1080"></canvas></div>
+<script>/*PROGRAM*/</script><script>/*ENGINE*/</script>
+<script>
+(()=>{const SRC=/*SRC*/"",START=/*START*/{},REAL=/*REAL*/[],FPS=60,$=i=>document.getElementById(i),h=$('cv').getContext('2d');
+const PEN='#6414af',INK='#111',GREY='#a3a3a3',BOX='#b2b2b2';
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,u)=>a+(b-a)*u,len=s=>s.slice(1).reduce((t,q,i)=>t+Math.hypot(q[0]-s[i][0],q[1]-s[i][1]),0);
+{const i=SRC.indexOf('`')+1,j=SRC.indexOf('`;P={}'),v=t=>t.replace(/[\x00-\x1f\x7f]/g,'\u00b7').replace(/&/g,'&amp;').replace(/</g,'&lt;');$('src').innerHTML=v(SRC.slice(0,i))+'<b>'+v(SRC.slice(i,j))+'</b>'+v(SRC.slice(j))}
+function part(s,L){const o=[s[0]];for(let i=1;i<s.length;i++){const[a,b]=s[i-1],[x,y]=s[i],d=Math.hypot(x-a,y-b);if(d>=L){const k=d?L/d:0;o.push([a+(x-a)*k,b+(y-b)*k]);return o}L-=d;o.push(s[i])}return o}
+function reveal(S,u){const l=S.map(s=>Math.max(40,len(s))),T=l.reduce((a,b)=>a+b,0);let r=u*T,o=[];for(let i=0;i<S.length&&r>0;i++){o.push(r>=l[i]?S[i]:part(S[i],r/l[i]*len(S[i])));r-=l[i]}return o}
+function draw(S,col,w,a=1){h.globalAlpha=a;h.strokeStyle=col;h.lineWidth=w;h.lineCap=h.lineJoin='round';for(const s of S){if(!s.length)continue;h.beginPath();h.moveTo(...s[0]);s.slice(1).forEach(p=>h.lineTo(...p));if(len(s)<.5)h.lineTo(s[0][0]+.1,s[0][1]);h.stroke()}h.globalAlpha=1}
+function pen(p,r){h.beginPath();h.arc(...p,r,0,7);h.fillStyle=PEN;h.fill();h.lineWidth=3;h.strokeStyle='#fff';h.stroke()}
+function box(x,y,s){h.strokeStyle=BOX;h.lineWidth=1.5;h.strokeRect(x,y,s,s)}
+// camera: put the bounding box of P into a square of side s centred at cx,cy
+function cam(P,cx,cy,s){const q=P.flat(),X=q.map(p=>p[0]),Y=q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=s/Math.max(x1-x0,y1-y0);return Z=>Z.map(z=>z.map(([x,y])=>[cx+(x-(x0+x1)/2)*k,cy+(y-(y0+y1)/2)*k]))}
+const memo={},once=(k,f)=>memo[k]??=f();
+const only=(...on)=>['A','B','C','D'].forEach(k=>$(k).style.visibility=on.includes(k)?'visible':'hidden');
+// scene A: the person draws X on the left, the program's answer F(X) appears on the right, asked again 15 times a second
+const DEMO=[['half3',2.2],['onlyears3',1.5],['wheels0',1.7],['ear2',1.9]],HOLD=1.25;
+function A(t){only('A');let i=0;while(i<DEMO.length-1&&t>=DEMO[i][1]+HOLD){t-=DEMO[i][1]+HOLD;i++}const[n,td]=DEMO[i],S=START[n],all=once('all'+n,()=>{const o=[...S,...ask(S)];for(let q=.35*td;q<td;q+=1/15){const z=reveal(S,ease(Math.floor(q*15)/15/td));if(len(z[0])>45)o.push(...ask(z))}return o}),L=cam(all,275,275,372),R=cam(all,805,275,372);
+  box(60,60,430);box(590,60,430);const now=reveal(S,Math.max(.004,ease(t/td))),q=Math.min(td,Math.floor(t*15)/15),seen=reveal(S,ease(q/td));
+  const out=t+.5;const f=t>td+HOLD-.14&&i<DEMO.length-1?cl((td+HOLD-t)/.14):1;
+  h.save();h.beginPath();h.rect(591,61,428,428);h.clip();draw(R(now),INK,7,f);if(seen.length&&len(seen[0])>45)draw(R(once(n+q,()=>ask(seen))),PEN,7,f);h.restore();draw(L(now),INK,9,f);if(t<td){const l=L(now),z=l[l.length-1];pen(z[z.length-1],9)}}
+// scene B: how it works, on one drawing. every curve and bar is computed from the program's own data
+const S0=clean(START.half1),FIT=fitAll(S0),SC=FIT.map(b=>b.score?-Math.log(Math.max(1e-4,1-b.share)):0),MX=Math.max(...SC),WIN=SC.indexOf(MX),W=FIT[WIN],T12=[...Array(33).keys()].map(i=>i/32);
+const whole=(b,K)=>b.g.map((_,k)=>T12.map(t=>b.at(k,t,K))),FULL=whole(W,4),B1=5.0,B2=5.2,B3=3.2;
+function B(t){only('B');const s=t<B1?0:t<B1+B2?1:2,u=s==0?t:s==1?t-B1:t-B1-B2,z=(x,y,d=.3)=>ease((x-y)/d);
+  ['l1','l2','l3'].forEach((k,i)=>$(k).style.opacity=i==s?mix(t<.3&&i==0?1:.24,1,z(u,0)):i==s-1?mix(1,.24,z(u,0)):.24);
+  $('m1').style.opacity=s==0?z(u,.2)*(1-z(u,B1-.3)):0;$('m2').style.opacity=s==1?z(u,.1)*(1-z(u,B2-.3)):0;
+  const small=s==0?0:s==1?z(u,0,.6):1-z(u,0,.6),C=cam([...FULL,...S0],540,mix(715,612,small),mix(530,330,small)),wd=mix(9,7,small);let cap='';
+  if(s==0){const K=cl((u-1.0)/.7)+cl((u-1.8)/.7)+cl((u-2.6)/.6)+cl((u-3.3)/.6);$('K').textContent=Math.max(0,Math.ceil(K-1e-6));$('K').style.visibility='visible';const e=1-z(u,B1-.35,.35);
+    draw(C(reveal(whole(W,K),cl(u/.8))),PEN,wd,e);cap=u<1?'one stored figure: straight lines':'add the sine waves';$('cap').style.opacity=u<1?z(u,.1):1;$('cap').textContent=cap;if(u>B1-.35)draw(C(S0),INK,wd,1-e)}
+  else if(s==1){const e=z(u,.35),x0=60,w=960,base=1002,H=170,d=w/SC.length,scan=ease((u-.7)/2.7)*SC.length,done=scan>=SC.length-.01,i=Math.min(SC.length-1,Math.floor(scan));h.globalAlpha=e;h.fillStyle=BOX;h.fillRect(x0,base,w,2);
+    SC.forEach((v,j)=>{const g=cl(scan-j),y=v/MX*H*g;if(done&&j==WIN){h.fillStyle=PEN;h.fillRect(x0+j*d-1,base-y,d+2,y)}else{h.fillStyle=!done&&j==i?INK:GREY;h.fillRect(x0+j*d+1.5,base-y,d-3,y)}});h.globalAlpha=1;
+    if(done)draw(C(FULL),PEN,wd,z(u,3.4,.3)*.45);else if(scan>0){const b=FIT[i];if(b.score){h.save();h.beginPath();h.rect(0,404,1080,410);h.clip();draw(C(whole(b,4)),GREY,wd-1.5,.85);h.restore()}}draw(C(S0),INK,wd+2);
+    $('cap').textContent=done?'the best one wins':'try all '+SC.length+' figures on X, your ink';$('cap').style.opacity=e}
+  else{const M=once('miss',()=>ask(S0));$('cap').textContent='starting at your pen';$('cap').style.opacity=z(u,.5);draw(C(FULL),PEN,wd,.45*(1-z(u,0,.5)));draw(C(S0),INK,wd+1);const r=cl((u-.5)/1.7);if(r>0){const o=C(reveal(M,r));draw(o,PEN,wd+1);if(r<1){const l=o[o.length-1];pen(l[l.length-1],9)}}}}
+function C(t){only('C');REAL.forEach((S,i)=>{const x=60+i%4*245,y=172+(i/4|0)*272,s=225;box(x,y,s);const a=once('r'+i,()=>ask(S)),c=cam([...S,...a],x+s/2,y+s/2,175);draw(c(S),INK,5);const u=(t-.9-.09*i)/1.6;if(u>0)draw(c(reveal(a,cl(u))),PEN,5)})}
+function D(t){only('D');[...$('D').children].forEach((e,i)=>e.style.opacity=ease((t-.15*i)/.4))}
+const DA=DEMO.reduce((a,d)=>a+d[1]+HOLD,0)-1.2,SCN=[[DA,t=>A(t+1.2)],[B1+B2+B3,B],[4.9,C],[3.6,D]],TOTAL=Math.round(SCN.reduce((a,s)=>a+s[0],0)*FPS);
+window.TOTAL=TOTAL;window.show=i=>{let t=i/FPS,k=0;while(k<SCN.length-1&&t>=SCN[k][0]-1e-9){t-=SCN[k][0];k++}h.clearRect(0,0,1080,1080);SCN[k][1](t);const L=SCN[k][0];$('st').style.opacity=Math.min(k&&k<3?ease(t/.22):1,k<SCN.length-1?ease((L-t)/.22):1)};window.marks=SCN.map(s=>s[0]);window.info=[SC.length,WIN]})()
+</script>

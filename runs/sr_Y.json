@@ -1,0 +1,57 @@
+[
+[
+1,
+"py",
+0.216
+],
+[
+3,
+"py / 1.0492235",
+0.217
+],
+[
+5,
+"py - (qy * 0.059548575)",
+0.219
+],
+[
+6,
+"square(pw / n) + py",
+0.223
+],
+[
+7,
+"py + (square(square(pw)) * qw)",
+0.231
+],
+[
+8,
+"square((qy - pw) / n) + py",
+0.236
+],
+[
+9,
+"square((qy - square(pw)) / n) + py",
+0.237
+],
+[
+10,
+"square((pw - qy) / (n / -1.1009401)) + py",
+0.238
+],
+[
+11,
+"square(min(square(qy - pw) / n, pw)) + py",
+0.239
+],
+[
+15,
+"(square(max(qy, square(pw) - square(square(qy))) - qy) / n) + py",
+0.24
+],
+[
+16,
+"(square(max(qy, square(square(pw)) - square(square(qy))) - qy) / n) + py",
+0.241
+]
+]

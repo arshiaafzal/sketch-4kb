@@ -1,0 +1,1 @@
+F=S=>{[s]=S;[x,y]=s[0];b=s[s.length>>1][1]-y;for(Z=[],i=S.length;i<3;i++)Z.push([0,1].map(t=>[x+b*t%i*i/3.8,y+b*t/i]));return Z}

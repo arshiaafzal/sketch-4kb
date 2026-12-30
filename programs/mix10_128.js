@@ -1,0 +1,1 @@
+F=([s])=>{[x,y]=s[0];b=s[s.length>>1][1]-y;return[1,2,3,4].map(i=>[0,1].map(t=>[x+b*i/(i>9),y+b*t]))}
